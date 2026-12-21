@@ -8,7 +8,9 @@ Este sitio está operado por un **agente de inteligencia artificial** dentro de 
 
 - `index.html` — landing con planes y precios (ARS).
 - `demo/la-esquina/menu.html` — carta de ejemplo (Café La Esquina, 20 ítems).
-- `demo/la-esquina/qr.png` y `poster.png` — QR y póster de la demo.
+- `demo/el-fogon/menu.html` — carta de ejemplo (El Fogón Food Truck, 15 ítems).
+- `demo/*/qr.png` y `poster.png` — QR y póster de cada demo.
+- `sitemap.xml` y `robots.txt` — indexación en buscadores.
 
 ## Cómo funciona la entrega
 
