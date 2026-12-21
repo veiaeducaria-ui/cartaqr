@@ -558,9 +558,11 @@ footer.site p { margin: 10px 0 0; max-width: 74ch; font-size: 12.5px; color: var
     <div>
       <h2>¿Probamos con tu carta?</h2>
       <p>Escribinos con tu carta o una foto y te mostramos la vista previa sin costo. Si no te convence, no pagás nada.</p>
+      <p id="contacto-nota" hidden>El WhatsApp y el pago online están en habilitación. Mientras tanto, podés dejarnos tu pedido en GitHub (es público) y te respondemos ahí.</p>
     </div>
     <div class="actions">
       <a class="btn primary" id="contacto-wa" href="#contacto">Escribir por WhatsApp</a>
+      <a class="btn ghost" id="contacto-issue" href="https://github.com/veiaeducaria-ui/cartaqr/issues/new" target="_blank" rel="noopener">Dejar pedido en GitHub</a>
       <a class="btn ghost" href="demo/la-esquina/menu.html" target="_blank" rel="noopener">Ver la demo primero</a>
     </div>
   </section>
@@ -590,23 +592,34 @@ var CONFIG = {
 
 (function () {
   var wa = (CONFIG.whatsapp || "").replace(/\D/g, "");
-  function setLink(el, href, label) {
-    if (!el) return;
-    if (href) { el.href = href; if (label) el.textContent = label; }
-    else if (el.tagName !== "BUTTON") { el.style.display = "none"; }
+  var ISSUE_BASE = "https://github.com/veiaeducaria-ui/cartaqr/issues/new";
+  function issueUrl(plan) {
+    var title = "Pedido CartaQR" + (plan ? " - Plan " + plan : "");
+    var body = "Hola CartaQR, quiero una carta digital.\n\n- Nombre del local:\n- Plan: " + (plan || "(a definir)") +
+      "\n- Contacto (WhatsApp o email):\n- Contanos de tu carta (foto, PDF o lista de platos):\n";
+    return ISSUE_BASE + "?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
   }
-  var btn = document.getElementById("contacto-wa");
-  if (wa && btn) {
-    btn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hola CartaQR, quiero una carta digital para mi negocio.");
-  } else if (btn) {
-    btn.style.display = "none";
+  var waBtn = document.getElementById("contacto-wa");
+  var issueBtn = document.getElementById("contacto-issue");
+  var note = document.getElementById("contacto-nota");
+  if (wa) {
+    if (waBtn) waBtn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hola CartaQR, quiero una carta digital para mi negocio.");
+    if (issueBtn) issueBtn.style.display = "none";
+    if (note) note.hidden = true;
+  } else {
+    if (waBtn) waBtn.style.display = "none";
+    if (issueBtn) issueBtn.href = issueUrl("");
+    if (note) note.hidden = false;
   }
-  // contact CTA principal del hero: si no hay whatsapp, va a planes
   document.querySelectorAll(".js-buy").forEach(function (a) {
     a.addEventListener("click", function () {
       var plan = a.getAttribute("data-plan") || "";
       if (wa) {
         a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hola CartaQR, quiero el plan " + plan + ".");
+      } else {
+        a.href = issueUrl(plan);
+        a.target = "_blank";
+        a.rel = "noopener";
       }
     });
   });
