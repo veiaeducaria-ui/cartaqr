@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartaQR · La carta digital de tu negocio, lista en 24 horas</title>
+<meta name="description" content="Carta digital para restaurantes, cafés y locales gastronómicos: un link, un QR y un poster para imprimir. Sin apps, sin comisiones, siempre actualizada.">
+<meta property="og:title" content="CartaQR · Carta digital para tu negocio">
+<meta property="og:description" content="Un link, un QR y un poster. Tu carta online lista en 24 horas.">
+<style>
+:root {
+  --ink: #1b1916;
+  --ink-2: #57514a;
+  --ink-3: #8a8276;
+  --paper: #faf6ef;
+  --card: #fffdf9;
+  --line: #e6ddcd;
+  --green: #1f3d2b;
+  --cream: #f4e9d3;
+  --gold: #b8893b;
+  --radius: 16px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5; -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+.serif { font-family: Georgia, "Times New Roman", serif; }
+
+/* top bar */
+.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.01em; font-size: 18px; text-decoration: none; }
+.logo i { width: 30px; height: 30px; border-radius: 8px; background: var(--green); color: var(--cream); display: grid; place-items: center; font-style: normal; font-size: 15px; }
+.top .cta { font-size: 14px; font-weight: 700; text-decoration: none; border: 1.5px solid var(--ink); padding: 9px 16px; border-radius: 999px; transition: .15s; }
+.top .cta:hover { background: var(--ink); color: var(--paper); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding: 44px 0 70px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 26px; height: 1.5px; background: var(--gold); }
+h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.02em; }
+h1 em { font-style: italic; color: var(--green); }
+.lead { margin: 20px 0 0; font-size: 18px; color: var(--ink-2); max-width: 44ch; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 22px; border-radius: 999px; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn.primary { background: var(--green); color: var(--cream); box-shadow: 0 12px 26px rgba(31,61,43,.22); }
+.btn.primary:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(31,61,43,.28); }
+.btn.ghost { border: 1.5px solid var(--line); background: var(--card); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--ink); }
+.trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 26px; font-size: 13px; color: var(--ink-2); }
+.trust span { display: inline-flex; align-items: center; gap: 6px; }
+.trust b { color: var(--ink); }
+.hero-note { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
+
+/* phone mockup */
+.stage { position: relative; display: flex; justify-content: center; }
+.stage::before { content: ""; position: absolute; inset: 8% 4% 4% 10%; background: radial-gradient(closest-side, rgba(31,61,43,.14), transparent 72%); filter: blur(6px); }
+.phone { position: relative; width: 286px; background: #171513; border-radius: 40px; padding: 10px; box-shadow: 0 40px 80px rgba(27,25,22,.28), 0 4px 10px rgba(27,25,22,.2); transform: rotate(-3deg); }
+.screen { background: var(--paper); border-radius: 32px; overflow: hidden; height: 560px; display: flex; flex-direction: column; }
+.s-hero { text-align: center; padding: 26px 14px 12px; }
+.s-mono { width: 38px; height: 38px; margin: 0 auto 8px; border-radius: 50%; background: var(--green); color: var(--cream); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.s-hero h4 { margin: 0; font-family: Georgia, serif; font-size: 21px; font-weight: 600; }
+.s-hero p { margin: 3px 0 0; font-size: 10px; color: var(--ink-2); }
+.s-tabs { display: flex; gap: 5px; padding: 10px 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(250,246,239,.9); }
+.s-tab { font-size: 8.5px; font-weight: 700; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink-2); white-space: nowrap; }
+.s-tab.on { background: var(--green); border-color: var(--green); color: var(--cream); }
+.s-body { padding: 12px 14px; overflow: hidden; flex: 1; }
+.s-cat { font-family: Georgia, serif; font-size: 13px; font-weight: 600; margin: 2px 0 6px; }
+.s-item { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.s-item:last-child { border-bottom: 0; }
+.s-row { display: flex; align-items: baseline; gap: 5px; font-size: 10.5px; font-weight: 650; }
+.s-row i { flex: 1; border-bottom: 1.3px dotted #cfc5b4; transform: translateY(-2px); }
+.s-row b { font-variant-numeric: tabular-nums; }
+.s-item small { display: block; font-size: 8.5px; color: var(--ink-2); margin-top: 1px; }
+.s-badge { display: inline-block; margin-top: 3px; font-size: 7px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 1.5px 5px; border-radius: 999px; background: rgba(31,61,43,.1); color: var(--green); }
+.s-wa { margin: 0 12px 12px; background: var(--green); color: var(--cream); font-size: 10px; font-weight: 700; text-align: center; padding: 8px; border-radius: 999px; }
+.poster-chip { position: absolute; right: 0; bottom: 6%; width: 146px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; box-shadow: 0 24px 46px rgba(27,25,22,.2); transform: rotate(4deg); text-align: center; }
+.poster-chip img { width: 100%; display: block; border-radius: 6px; }
+.poster-chip span { display: block; margin-top: 6px; font-size: 9.5px; font-weight: 700; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; }
+
+/* strip */
+.strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 20px; padding-bottom: 20px; }
+.strip div { text-align: center; padding: 6px 8px; }
+.strip b { display: block; font-family: Georgia, serif; font-size: 19px; font-weight: 600; }
+.strip span { font-size: 12.5px; color: var(--ink-2); }
+
+/* sections */
+section.block { padding: 76px 0 0; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+h2 { margin: 8px 0 0; font-family: Georgia, "Times New Roman", serif; font-weight: 600; font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.015em; line-height: 1.1; }
+.sub { margin: 12px 0 0; color: var(--ink-2); font-size: 16.5px; max-width: 58ch; }
+
+/* problem -> solution */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 24px 10px; }
+.panel h3 { margin: 0 0 10px; font-size: 15px; letter-spacing: .02em; }
+.panel.old h3 { color: var(--ink-3); }
+.panel.new { border-color: rgba(31,61,43,.35); box-shadow: 0 18px 40px rgba(31,61,43,.08); }
+.panel.new h3 { color: var(--green); }
+.panel ul { list-style: none; margin: 0; padding: 0 0 12px; }
+.panel li { display: flex; gap: 10px; padding: 9px 0; font-size: 14.5px; border-top: 1px dashed var(--line); color: var(--ink-2); }
+.panel li:first-child { border-top: 0; }
+.panel li svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; }
+.panel.old li svg { color: #b8ad9c; }
+.panel.new li svg { color: var(--green); }
+.panel.new li { color: var(--ink); }
+
+/* features */
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+.feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; }
+.feat .num { font-family: Georgia, serif; font-size: 14px; color: var(--gold); font-weight: 700; }
+.feat h3 { margin: 10px 0 8px; font-size: 17px; letter-spacing: -.01em; }
+.feat p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.feat.wide { grid-column: span 1; }
+
+/* pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; align-items: stretch; }
+.plan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px; display: flex; flex-direction: column; }
+.plan.featured { border: 1.5px solid var(--green); box-shadow: 0 22px 48px rgba(31,61,43,.12); }
+.tag-pop { position: absolute; top: -12px; left: 22px; background: var(--green); color: var(--cream); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; }
+.plan h3 { margin: 0; font-size: 15px; letter-spacing: .02em; }
+.plan .price { margin: 12px 0 2px; font-family: Georgia, serif; font-size: 36px; font-weight: 600; letter-spacing: -.02em; }
+.plan .price small { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.plan .pay { font-size: 12.5px; color: var(--ink-3); }
+.plan ul { list-style: none; padding: 0; margin: 18px 0 22px; flex: 1; }
+.plan li { display: flex; gap: 9px; padding: 7px 0; font-size: 14px; color: var(--ink-2); }
+.plan li svg { flex: 0 0 16px; width: 16px; height: 16px; color: var(--green); margin-top: 3px; }
+.plan .btn { justify-content: center; }
+.plans-note { margin-top: 16px; font-size: 13px; color: var(--ink-3); }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; counter-reset: s; }
+.step { padding: 22px 20px; border-top: 2px solid var(--ink); }
+.step b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: var(--cream); font-size: 13px; margin-bottom: 12px; }
+.step h3 { margin: 0 0 6px; font-size: 16.5px; }
+.step p { margin: 0; font-size: 14px; color: var(--ink-2); }
+
+/* faq */
+.faq { margin-top: 26px; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 650; font-size: 16px; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-weight: 400; font-size: 22px; line-height: 1; color: var(--ink-3); }
+.faq details[open] summary::after { content: "–"; }
+.faq p { margin: 0 0 18px; color: var(--ink-2); font-size: 14.5px; max-width: 68ch; }
+
+/* final cta */
+.final { margin-top: 76px; background: var(--green); color: var(--cream); border-radius: 24px; padding: 54px 40px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; align-items: center; }
+.final h2 { color: var(--cream); margin: 0; }
+.final p { color: rgba(244,233,211,.78); margin: 12px 0 0; font-size: 15.5px; max-width: 48ch; }
+.final .btn.primary { background: var(--cream); color: var(--green); box-shadow: none; }
+.final .btn.primary:hover { box-shadow: 0 12px 26px rgba(0,0,0,.2); }
+.final .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(244,233,211,.4); }
+.final .btn.ghost:hover { border-color: var(--cream); }
+.final .actions { display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+.final .btn { justify-content: center; }
+
+footer.site { padding: 40px 0 56px; color: var(--ink-2); font-size: 13px; }
+footer.site .row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+footer.site b { color: var(--ink); }
+footer.site p { margin: 10px 0 0; max-width: 74ch; font-size: 12.5px; color: var(--ink-3); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 24px; }
+  .stage { order: -1; transform: scale(.9); margin: -20px 0; }
+  .strip .wrap { grid-template-columns: repeat(2, 1fr); }
+  .grid3, .plans { grid-template-columns: 1fr; }
+  .compare, .steps { grid-template-columns: 1fr; }
+  .final { grid-template-columns: 1fr; padding: 36px 24px; }
+  .final .actions { flex-direction: row; flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="logo" href="#"><i>QR</i> CartaQR</a>
+    <a class="cta" href="#planes">Ver planes</a>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Cartas digitales para gastronómicos</div>
+      <h1>Tu carta, <em>lista para escanear</em>, en 24 horas.</h1>
+      <p class="lead">Un link, un QR y un poster imprimible. Tus clientes ven la carta actualizada desde el celular, sin descargar nada y sin comisiones por venta.</p>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#planes">Quiero mi carta</a>
+        <a class="btn ghost" href="demo/la-esquina/menu.html" target="_blank" rel="noopener">Ver demo en vivo →</a>
+      </div>
+      <div class="trust">
+        <span><b>1 día</b> de entrega</span>
+        <span><b>Sin apps</b> ni registros</span>
+        <span><b>0%</b> comisión por pedido</span>
+      </div>
+      <div class="hero-note">La demo es un menú de ejemplo. El tuyo lleva tu nombre, tus colores y tus platos.</div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone">
+        <div class="screen">
+          <div class="s-hero">
+            <div class="s-mono">CE</div>
+            <h4>Café La Esquina</h4>
+            <p>Cocina de barrio, hecha al momento</p>
+          </div>
+          <div class="s-tabs">
+            <span class="s-tab on">Todo</span><span class="s-tab">Cafetería</span><span class="s-tab">Principales</span><span class="s-tab">Dulces</span>
+          </div>
+          <div class="s-body">
+            <div class="s-cat">Cafetería</div>
+            <div class="s-item">
+              <div class="s-row">Flat white <i></i> <b>$ 4.100</b></div>
+              <small>Doble espresso y leche cremosa.</small>
+              <span class="s-badge">Favorito</span>
+            </div>
+            <div class="s-item">
+              <div class="s-row">Espresso <i></i> <b>$ 2.500</b></div>
+              <small>Blend de la casa: chocolate y avellana.</small>
+            </div>
+            <div class="s-cat" style="margin-top:12px">Principales</div>
+            <div class="s-item">
+              <div class="s-row">Milanesa napolitana <i></i> <b>$ 13.500</b></div>
+              <small>Con papas rústicas o puré.</small>
+            </div>
+            <div class="s-item">
+              <div class="s-row">Bowl vegano <i></i> <b>$ 11.500</b></div>
+              <small>Quinoa, garbanzos al curry, tahini.</small>
+              <span class="s-badge">Vegano</span>
+            </div>
+          </div>
+          <div class="s-wa">Pedir por WhatsApp</div>
+        </div>
+      </div>
+      <div class="poster-chip">
+        <img src="demo/la-esquina/qr.png" alt="QR de ejemplo" width="126" height="126">
+        <span>Poster incluido</span>
+      </div>
+    </div>
+  </header>
+</div>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>24 h</b><span>Entrega estándar</span></div>
+    <div><b>$0</b><span>Costo mensual para el local</span></div>
+    <div><b>100%</b><span>Desde el celular</span></div>
+    <div><b>A5</b><span>Poster listo para imprimir</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="block" id="porque">
+    <div class="kicker">El problema real</div>
+    <h2>La carta en PDF ya no alcanza.</h2>
+    <p class="sub">Se desactualiza, pesa, se ve mal en el celular y cada cambio de precio obliga a reimprimir. Una carta web resuelve todo eso de una vez.</p>
+    <div class="compare">
+      <div class="panel old">
+        <h3>Antes: PDF o carta impresa</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg> Hay que reimprimir cada vez que cambia un precio</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg> El PDF se abre lento y se ve chico en el celular</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg> Sin búsqueda: el cliente tiene que recorrer todo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg> Difícil de compartir por WhatsApp o redes</li>
+        </ul>
+      </div>
+      <div class="panel new">
+        <h3>Con CartaQR</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Un link que siempre muestra la versión vigente</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Diseño pensado para el pulgar: se lee sin zoom</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Buscador, categorías y etiquetas (vegano, sin gluten…)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> QR para la mesa y poster para la vidriera</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="incluye">
+    <div class="kicker">Qué recibís</div>
+    <h2>Todo lo que necesitás para publicar tu carta.</h2>
+    <div class="grid3">
+      <div class="feat">
+        <div class="num">01</div>
+        <h3>Carta digital</h3>
+        <p>Una página liviana y autocontenida, con tu nombre, tus colores y tu logo. Funciona en cualquier celular, sin instalar apps y sin pedir datos.</p>
+      </div>
+      <div class="feat">
+        <div class="num">02</div>
+        <h3>QR con tu marca</h3>
+        <p>Código QR en alta resolución, en el color de tu local, listo para pegar en mesas, mostrador o redes.</p>
+      </div>
+      <div class="feat">
+        <div class="num">03</div>
+        <h3>Poster A5 para imprimir</h3>
+        <p>Diseño listo para imprimir en A5 a 300 dpi: “Escaneá con la cámara de tu celular”. Para la vidriera o la puerta.</p>
+      </div>
+      <div class="feat">
+        <div class="num">04</div>
+        <h3>Botón de WhatsApp</h3>
+        <p>Opcional: tus clientes tocan un botón y te escriben directo con el pedido. Sin intermediarios ni comisiones.</p>
+      </div>
+      <div class="feat">
+        <div class="num">05</div>
+        <h3>Una ronda de cambios</h3>
+        <p>Revisamos la carta juntos antes de publicar. Ajustamos nombres, precios, descripciones o colores hasta que quede bien.</p>
+      </div>
+      <div class="feat">
+        <div class="num">06</div>
+        <h3>Publicada y lista</h3>
+        <p>Te entregamos la carta andando en un link público. Vos solo compartís el link y colgás el QR.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="planes">
+    <div class="kicker">Planes</div>
+    <h2>Precios claros, pago único.</h2>
+    <p class="sub">Sin suscripciones ni letra chica. Si tu carta no encaja en ningún plan, armamos uno a medida.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Esencial</h3>
+        <div class="price">$ 9.900</div>
+        <div class="pay">Pago único · ARS</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Hasta 25 platos en 1 categoría</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Carta digital publicada con tu link</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> QR en alta resolución</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Poster A5 para imprimir</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> 1 ronda de cambios</li>
+        </ul>
+        <a class="btn ghost js-buy" data-plan="Esencial" href="#contacto">Pedir Esencial</a>
+      </div>
+      <div class="plan featured">
+        <span class="tag-pop">Más elegido</span>
+        <h3>Pro</h3>
+        <div class="price">$ 19.900</div>
+        <div class="pay">Pago único · ARS</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Hasta 80 platos, las categorías que quieras</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Buscador y etiquetas (vegano, sin gluten, picante…)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Botón “Pedir por WhatsApp”</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> QR con tus colores + poster A5</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Hasta 3 rondas de cambios</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> 3 meses de cambios de precios incluidos</li>
+        </ul>
+        <a class="btn primary js-buy" data-plan="Pro" href="#contacto">Pedir Pro</a>
+      </div>
+      <div class="plan">
+        <h3>A medida</h3>
+        <div class="price">$ 34.900</div>
+        <div class="pay">Pago único · ARS</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Platos y categorías sin límite</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Diseño a medida con tu logo y tipografía</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Dominio propio (ej. carta.turestaurante.com)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> Versión en dos idiomas (español / inglés)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg> 6 meses de actualizaciones incluidas</li>
+        </ul>
+        <a class="btn ghost js-buy" data-plan="A medida" href="#contacto">Pedir A medida</a>
+      </div>
+    </div>
+    <p class="plans-note">Los precios están en pesos argentinos. El dominio propio, si lo elegís, se paga aparte al registrador (aprox. USD 10–15 al año) y queda a tu nombre.</p>
+  </section>
+
+  <section class="block" id="como">
+    <div class="kicker">Cómo funciona</div>
+    <h2>Tres pasos y tu carta está online.</h2>
+    <div class="steps">
+      <div class="step">
+        <b>1</b>
+        <h3>Mandanos tu carta</h3>
+        <p>Una foto, un PDF, un Excel o un mensaje de WhatsApp con los platos y precios. Si ya tenés carta impresa, sirve la foto.</p>
+      </div>
+      <div class="step">
+        <b>2</b>
+        <h3>Te mostramos la propuesta</h3>
+        <p>En el día te pasamos el link de vista previa con tu carta armada. Si te gusta, pagás por Mercado Pago y publicamos.</p>
+      </div>
+      <div class="step">
+        <b>3</b>
+        <h3>Recibís todo listo</h3>
+        <p>Link público, QR en alta resolución y poster A5. Los cambios de precio se piden por mensaje y se actualizan en horas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="kicker">Preguntas frecuentes</div>
+    <h2>Lo que solés preguntar.</h2>
+    <div class="faq">
+      <details open>
+        <summary>¿Mis clientes tienen que descargar una app?</summary>
+        <p>No. Escanean el QR o abren el link con la cámara y la carta carga en el navegador. No hay registro, no hay descargas y no se instala nada.</p>
+      </details>
+      <details>
+        <summary>¿La carta cobra comisión por pedido?</summary>
+        <p>No. CartaQR no procesa pagos ni cobra comisión por venta. El botón de WhatsApp abre una conversación directa con tu local: el pedido y el cobro los manejás como siempre.</p>
+      </details>
+      <details>
+        <summary>¿Dónde queda alojada la carta?</summary>
+        <p>En un hosting estático. El link es público y se puede abrir desde cualquier celular o computadora. Si elegís el plan A medida, usamos un dominio propio a tu nombre.</p>
+      </details>
+      <details>
+        <summary>¿Cómo se paga?</summary>
+        <p>Por Mercado Pago, con link de pago. El pago se hace cuando aprobás la vista previa, antes de publicar tu carta.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si cambio un precio?</summary>
+        <p>Nos escribís y lo actualizamos. En los planes Pro y A medida tenés meses de actualizaciones incluidos; después, cada cambio tiene un costo bajo que se acuerda antes.</p>
+      </details>
+      <details>
+        <summary>¿Quién hace las cartas?</summary>
+        <p>CartaQR es operado por un agente de inteligencia artificial con supervisión humana. La producción y el soporte son automatizados; si preguntás, te lo decimos: no simulamos ser una persona ni una empresa con empleados.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="final" id="contacto">
+    <div>
+      <h2>¿Probamos con tu carta?</h2>
+      <p>Escribinos con tu carta o una foto y te mostramos la vista previa sin costo. Si no te convence, no pagás nada.</p>
+    </div>
+    <div class="actions">
+      <a class="btn primary" id="contacto-wa" href="#contacto">Escribir por WhatsApp</a>
+      <a class="btn ghost" href="demo/la-esquina/menu.html" target="_blank" rel="noopener">Ver la demo primero</a>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <div><b>CartaQR</b> · Cartas digitales para locales gastronómicos.</div>
+      <div>Hecho en Argentina · Precios en ARS</div>
+    </div>
+    <p>Operado por un agente de inteligencia artificial. No procesamos pagos ni comisiones por pedido: el pago del servicio se realiza por Mercado Pago y los pedidos de tus clientes se gestionan directamente en tu local.</p>
+  </div>
+</footer>
+
+<script>
+// ---------------------------------------------------------------------------
+// CONFIG: completar con los datos reales antes de publicar (ver LEEME.md)
+// ---------------------------------------------------------------------------
+var CONFIG = {
+  whatsapp: "",        // ej: "5491112345678" (sin + ni espacios)
+  email: "",           // ej: "hola@cartaqr.com"
+  pagoUrl: "",         // link Mercado Pago del humano (se agrega ?monto= o se usa el link base)
+  demoUrl: "demo/la-esquina/menu.html"
+};
+
+(function () {
+  var wa = (CONFIG.whatsapp || "").replace(/\D/g, "");
+  function setLink(el, href, label) {
+    if (!el) return;
+    if (href) { el.href = href; if (label) el.textContent = label; }
+    else if (el.tagName !== "BUTTON") { el.style.display = "none"; }
+  }
+  var btn = document.getElementById("contacto-wa");
+  if (wa && btn) {
+    btn.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hola CartaQR, quiero una carta digital para mi negocio.");
+  } else if (btn) {
+    btn.style.display = "none";
+  }
+  // contact CTA principal del hero: si no hay whatsapp, va a planes
+  document.querySelectorAll(".js-buy").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var plan = a.getAttribute("data-plan") || "";
+      if (wa) {
+        a.href = "https://wa.me/" + wa + "?text=" + encodeURIComponent("Hola CartaQR, quiero el plan " + plan + ".");
+      }
+    });
+  });
+  var demos = document.querySelectorAll('a[href$="menu.html"]');
+  demos.forEach(function (a) { if (CONFIG.demoUrl) a.href = CONFIG.demoUrl; });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café La Esquina · Menú</title>
+<meta name="description" content="Cocina de barrio, hecha al momento. Café de especialidad y platos de siempre.">
+<meta property="og:title" content="Café La Esquina · Menú">
+<meta property="og:description" content="Cocina de barrio, hecha al momento. Café de especialidad y platos de siempre.">
+<style>
+:root {
+  --ink: #1b1916;
+  --ink-2: #57514a;
+  --paper: #faf6ef;
+  --card: #fffdf9;
+  --line: #e7dfd2;
+  --accent: #1f3d2b;
+  --accent-2: #f4e9d3;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 18px 120px; }
+
+/* ---------- hero ---------- */
+.hero { text-align: center; padding: 44px 0 26px; }
+.mono {
+  width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; letter-spacing: .04em;
+  font-size: 22px; color: var(--accent-2); background: var(--accent);
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+}
+.hero h1 {
+  margin: 0; font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600; font-size: clamp(30px, 7vw, 42px); letter-spacing: -.01em;
+}
+.hero .lema { margin: 8px auto 0; max-width: 34ch; color: var(--ink-2); font-size: 15px; }
+.hero .meta { margin-top: 16px; font-size: 13px; color: var(--ink-2); display: flex; gap: 8px 18px; justify-content: center; flex-wrap: wrap; }
+.hero .meta span { display: inline-flex; align-items: center; gap: 6px; }
+.rule { height: 1px; background: linear-gradient(90deg, transparent, var(--line) 20%, var(--line) 80%, transparent); margin: 26px 0 0; }
+
+/* ---------- sticky nav ---------- */
+.sticky {
+  position: sticky; top: 0; z-index: 20; background: rgba(250,246,239,.92);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  padding: 10px 0 8px; margin: 0 -18px; border-bottom: 1px solid var(--line);
+}
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 0 18px 4px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink-2);
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+  text-decoration: none; transition: all .18s ease; white-space: nowrap;
+}
+.tab:hover { border-color: var(--accent); color: var(--ink); }
+.tab.on { background: var(--accent); border-color: var(--accent); color: var(--accent-2); }
+.search { position: relative; padding: 10px 18px 2px; }
+.search input {
+  width: 100%; padding: 11px 14px 11px 38px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font-size: 15px; outline: none;
+}
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.search svg { position: absolute; left: 30px; top: 50%; transform: translateY(-32%); width: 16px; height: 16px; color: var(--ink-2); pointer-events: none; }
+
+/* ---------- sections ---------- */
+section.cat { padding-top: 34px; scroll-margin-top: 112px; }
+section.cat h2 {
+  margin: 0 0 4px; font-family: Georgia, "Times New Roman", serif; font-weight: 600;
+  font-size: 24px; letter-spacing: -.01em;
+}
+section.cat .catdesc { margin: 0 0 14px; color: var(--ink-2); font-size: 13.5px; }
+.item { padding: 13px 0; border-bottom: 1px dashed var(--line); }
+.item:last-child { border-bottom: 0; }
+.item .row { display: flex; align-items: baseline; gap: 10px; }
+.item h3 { margin: 0; font-size: 16px; font-weight: 650; letter-spacing: -.005em; }
+.item .dots { flex: 1; border-bottom: 1.5px dotted #cfc5b4; transform: translateY(-4px); min-width: 14px; }
+.item .price { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15.5px; white-space: nowrap; }
+.item .desc { margin: 4px 0 0; color: var(--ink-2); font-size: 13.5px; max-width: 56ch; }
+.item .tags { margin-top: 7px; display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.empty { display: none; text-align: center; color: var(--ink-2); padding: 48px 0; }
+.empty.show { display: block; }
+
+footer { margin-top: 54px; padding-top: 22px; border-top: 1px solid var(--line); text-align: center;
+  color: var(--ink-2); font-size: 13px; }
+footer strong { color: var(--ink); }
+footer .brandline { margin-top: 14px; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+
+.wa {
+  position: fixed; z-index: 30; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 9px;
+  background: var(--accent); color: var(--accent-2); text-decoration: none; font-weight: 700; font-size: 14.5px;
+  padding: 13px 18px; border-radius: 999px; box-shadow: 0 12px 28px rgba(0,0,0,.22);
+}
+.wa svg { width: 18px; height: 18px; }
+
+@media (max-width: 420px) { .wa span { display: none; } .wa { padding: 14px; } }
+@media print {
+  .sticky, .wa, .search { display: none !important; }
+  body { background: #fff; }
+  .wrap { max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero" id="inicio">
+    <div class="mono" aria-hidden="true">CE</div>
+    <h1>Café La Esquina</h1>
+    <p class="lema">Cocina de barrio, hecha al momento. Café de especialidad y platos de siempre.</p>
+    <div class="meta"><span>🕒 Lun a Sáb · 9:00 a 21:00</span><span>📍 Av. Siempre Viva 742</span><span>◎ @cafelaesquina</span></div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="sticky">
+    <nav class="tabs" id="tabs" aria-label="Categorías">
+      <a class="tab on" href="#inicio" data-target="inicio">Todo</a><a class="tab" href="#cat-0" data-target="cat-0">Cafetería</a><a class="tab" href="#cat-1" data-target="cat-1">Para picar</a><a class="tab" href="#cat-2" data-target="cat-2">Principales</a><a class="tab" href="#cat-3" data-target="cat-3">Dulces</a><a class="tab" href="#cat-4" data-target="cat-4">Bebidas</a>
+    </nav>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en la carta">
+    </div>
+  </div>
+
+  <main id="menu">
+    <section class="cat" id="cat-0"><h2>Cafetería</h2><p class="catdesc">Grano de especialidad, tueste medio, molido en el momento.</p><article class="item" data-search="espresso blend de la casa: chocolate, avellana y un final dulce. 2.500 vegano"><div class="row"><h3>Espresso</h3><span class="dots"></span><span class="price">$ 2.500</span></div><p class="desc">Blend de la casa: chocolate, avellana y un final dulce.</p><div class="tags"><span class="tag">vegano</span></div></article><article class="item" data-search="cortado espresso con un chorrito de leche texturizada. 3.200"><div class="row"><h3>Cortado</h3><span class="dots"></span><span class="price">$ 3.200</span></div><p class="desc">Espresso con un chorrito de leche texturizada.</p></article><article class="item" data-search="flat white doble espresso y leche cremosa. nuestro favorito de la mañana. 4.100 favorito"><div class="row"><h3>Flat white</h3><span class="dots"></span><span class="price">$ 4.100</span></div><p class="desc">Doble espresso y leche cremosa. Nuestro favorito de la mañana.</p><div class="tags"><span class="tag">favorito</span></div></article><article class="item" data-search="capuchino espresso, leche y espuma, con cacao amargo por encima. 4.200"><div class="row"><h3>Capuchino</h3><span class="dots"></span><span class="price">$ 4.200</span></div><p class="desc">Espresso, leche y espuma, con cacao amargo por encima.</p></article><article class="item" data-search="chocolate caliente chocolate semiamargo derretido con leche entera o de almendras. 4.000"><div class="row"><h3>Chocolate caliente</h3><span class="dots"></span><span class="price">$ 4.000</span></div><p class="desc">Chocolate semiamargo derretido con leche entera o de almendras.</p></article><article class="item" data-search="té en hebras negro, verde sencha o rojo frutal. con miel aparte. 3.000 vegano"><div class="row"><h3>Té en hebras</h3><span class="dots"></span><span class="price">$ 3.000</span></div><p class="desc">Negro, verde sencha o rojo frutal. Con miel aparte.</p><div class="tags"><span class="tag">vegano</span></div></article></section><section class="cat" id="cat-1"><h2>Para picar</h2><p class="catdesc">Para compartir o abrir el apetito.</p><article class="item" data-search="medialunas de manteca tres unidades, horneadas cada mañana. 2.800 vegetariano"><div class="row"><h3>Medialunas de manteca</h3><span class="dots"></span><span class="price">$ 2.800</span></div><p class="desc">Tres unidades, horneadas cada mañana.</p><div class="tags"><span class="tag">vegetariano</span></div></article><article class="item" data-search="tostadas con palta pan de masa madre, palta pisada, semillas de sésamo y limón. 6.500 vegano"><div class="row"><h3>Tostadas con palta</h3><span class="dots"></span><span class="price">$ 6.500</span></div><p class="desc">Pan de masa madre, palta pisada, semillas de sésamo y limón.</p><div class="tags"><span class="tag">vegano</span></div></article><article class="item" data-search="tabla de quesos cuatro quesos, nueces, mermelada de higo y pan casero. para dos. 12.900 para compartir"><div class="row"><h3>Tabla de quesos</h3><span class="dots"></span><span class="price">$ 12.900</span></div><p class="desc">Cuatro quesos, nueces, mermelada de higo y pan casero. Para dos.</p><div class="tags"><span class="tag">para compartir</span></div></article></section><section class="cat" id="cat-2"><h2>Principales</h2><p class="catdesc">Platos del día, todos los días.</p><article class="item" data-search="milanesa napolitana con papas rústicas o puré. salsa de tomate, jamón y muzzarella. 13.500 clásico"><div class="row"><h3>Milanesa napolitana</h3><span class="dots"></span><span class="price">$ 13.500</span></div><p class="desc">Con papas rústicas o puré. Salsa de tomate, jamón y muzzarella.</p><div class="tags"><span class="tag">clásico</span></div></article><article class="item" data-search="risotto de hongos arroz carnaroli, hongos de pino y parmesano. 14.200 vegetariano"><div class="row"><h3>Risotto de hongos</h3><span class="dots"></span><span class="price">$ 14.200</span></div><p class="desc">Arroz carnaroli, hongos de pino y parmesano.</p><div class="tags"><span class="tag">vegetariano</span></div></article><article class="item" data-search="wrap de pollo y palta pollo grillado, palta, tomate y mayonesa de mostaza. 10.800"><div class="row"><h3>Wrap de pollo y palta</h3><span class="dots"></span><span class="price">$ 10.800</span></div><p class="desc">Pollo grillado, palta, tomate y mayonesa de mostaza.</p></article><article class="item" data-search="bowl vegano quinoa, garbanzos al curry, vegetales asados y tahini de limón. 11.500 vegano sin gluten"><div class="row"><h3>Bowl vegano</h3><span class="dots"></span><span class="price">$ 11.500</span></div><p class="desc">Quinoa, garbanzos al curry, vegetales asados y tahini de limón.</p><div class="tags"><span class="tag">vegano</span><span class="tag">sin gluten</span></div></article><article class="item" data-search="pastel de papa relleno de carne cortada a cuchillo, gratinado al horno. 11.200"><div class="row"><h3>Pastel de papa</h3><span class="dots"></span><span class="price">$ 11.200</span></div><p class="desc">Relleno de carne cortada a cuchillo, gratinado al horno.</p></article></section><section class="cat" id="cat-3"><h2>Dulces</h2><p class="catdesc">Repostería propia, salida del horno todo el día.</p><article class="item" data-search="cheesecake de maracuyá base de galleta, crema suave y pulpa de maracuyá. 5.900 favorito"><div class="row"><h3>Cheesecake de maracuyá</h3><span class="dots"></span><span class="price">$ 5.900</span></div><p class="desc">Base de galleta, crema suave y pulpa de maracuyá.</p><div class="tags"><span class="tag">favorito</span></div></article><article class="item" data-search="brownie húmedo, con nueces tostadas y dulce de leche. 4.500"><div class="row"><h3>Brownie</h3><span class="dots"></span><span class="price">$ 4.500</span></div><p class="desc">Húmedo, con nueces tostadas y dulce de leche.</p></article><article class="item" data-search="alfajor de maicena relleno de dulce de leche y coco rallado. 2.900 vegetariano"><div class="row"><h3>Alfajor de maicena</h3><span class="dots"></span><span class="price">$ 2.900</span></div><p class="desc">Relleno de dulce de leche y coco rallado.</p><div class="tags"><span class="tag">vegetariano</span></div></article></section><section class="cat" id="cat-4"><h2>Bebidas</h2><p class="catdesc">Frío o caliente. También para llevar.</p><article class="item" data-search="limonada con hierbabuena jarra individual, recién exprimida. 4.200 vegano"><div class="row"><h3>Limonada con hierbabuena</h3><span class="dots"></span><span class="price">$ 4.200</span></div><p class="desc">Jarra individual, recién exprimida.</p><div class="tags"><span class="tag">vegano</span></div></article><article class="item" data-search="jugo de naranja exprimido al momento, sin azúcar agregada. 4.000 vegano sin gluten"><div class="row"><h3>Jugo de naranja</h3><span class="dots"></span><span class="price">$ 4.000</span></div><p class="desc">Exprimido al momento, sin azúcar agregada.</p><div class="tags"><span class="tag">vegano</span><span class="tag">sin gluten</span></div></article><article class="item" data-search="agua con o sin gas botella 500 ml. 2.200"><div class="row"><h3>Agua con o sin gas</h3><span class="dots"></span><span class="price">$ 2.200</span></div><p class="desc">Botella 500 ml.</p></article></section>
+    <div class="empty" id="empty">No encontramos platos con ese nombre. Probá con otra palabra.</div>
+  </main>
+
+  <footer>
+    <div><strong>Café La Esquina</strong> · Av. Siempre Viva 742</div><div>Lun a Sáb · 9:00 a 21:00</div><div style='margin-top:10px'>Precios en pesos. Aceptamos efectivo, débito y Mercado Pago.</div>
+    <div class="brandline">Carta digital · CartaQR</div>
+  </footer>
+</div>
+<a class="wa" href="https://wa.me/5491100000000?text=Hola%20Caf%C3%A9%20La%20Esquina%2C%20quiero%20hacer%20un%20pedido%20desde%20la%20carta%20digital." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.6-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.9.7 2.6.8 3.6.7.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2Z"/></svg>
+  <span>Pedir por WhatsApp</span>
+</a>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var empty = document.getElementById('empty');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var cats = Array.prototype.slice.call(document.querySelectorAll('section.cat'));
+  function applyFilter() {
+    var t = (input.value || '').trim().toLowerCase();
+    var visible = 0;
+    cats.forEach(function (cat) {
+      var shown = 0;
+      cat.querySelectorAll('.item').forEach(function (it) {
+        var hit = !t || (it.dataset.search || '').indexOf(t) !== -1;
+        it.style.display = hit ? '' : 'none';
+        if (hit) { shown++; visible++; }
+      });
+      cat.style.display = shown ? '' : 'none';
+    });
+    empty.classList.toggle('show', t !== '' && visible === 0);
+  }
+  input.addEventListener('input', applyFilter);
+
+  var tabs = document.getElementById('tabs');
+  if (tabs) {
+    tabs.querySelectorAll('.tab').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var id = a.getAttribute('data-target');
+        var el = document.getElementById(id);
+        if (!el) return;
+        ev.preventDefault();
+        var y = id === 'inicio' ? 0 : el.getBoundingClientRect().top + window.pageYOffset - 104;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      });
+    });
+    var tabEls = Array.prototype.slice.call(tabs.querySelectorAll('.tab'));
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var id = e.target.id;
+          tabEls.forEach(function (t) {
+            var on = t.getAttribute('data-target') === id;
+            t.classList.toggle('on', on);
+            if (on && t.scrollIntoView && window.innerWidth < 700) {
+              t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+            }
+          });
+        });
+      }, { rootMargin: '-110px 0px -65% 0px', threshold: 0 });
+      cats.forEach(function (c) { io.observe(c); });
+    }
+  }
+})();
+</script>
+</body>
+</html>
